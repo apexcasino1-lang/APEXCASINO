@@ -132,8 +132,8 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
-    /* Типографика и объёмные 3D-кнопки */
-    .btn, .link-btn, button {
+    /* Единый класс объёмных 3D-кнопок */
+    .btn {
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
@@ -161,11 +161,15 @@
         0 10px 20px rgba(0, 0, 0, 0.45);
     }
 
-    .btn:hover:not(:disabled), .link-btn:hover {
+    .btn:hover:not(:disabled) {
       filter: brightness(1.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 4px 0 #0a0f1d,
+        0 12px 24px rgba(148, 163, 184, 0.24);
     }
 
-    .btn:active:not(:disabled), .link-btn:active {
+    .btn:active:not(:disabled) {
       transform: translateY(3px);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.18),
@@ -173,13 +177,13 @@
         0 4px 10px rgba(0, 0, 0, 0.5);
     }
 
-    .btn:disabled, button:disabled {
+    .btn:disabled {
       opacity: 0.42;
       cursor: not-allowed;
       box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
     }
 
-    .btn-gold, .link-gold {
+    .btn-gold {
       background: linear-gradient(180deg, #ffe680 0%, #ffbe0b 52%, #d97706 100%);
       color: #090c14;
       border-color: rgba(255, 246, 194, 0.75);
@@ -189,14 +193,21 @@
         0 10px 22px rgba(255, 190, 11, 0.28);
     }
 
-    .btn-gold:active:not(:disabled), .link-gold:active {
+    .btn-gold:hover:not(:disabled) {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 4px 0 #92400e,
+        0 14px 28px rgba(255, 190, 11, 0.42);
+    }
+
+    .btn-gold:active:not(:disabled) {
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.4),
         0 1px 0 #92400e,
         0 4px 10px rgba(255, 190, 11, 0.2);
     }
 
-    .btn-neon, .link-neon {
+    .btn-neon {
       background: linear-gradient(180deg, #7affec 0%, #00f5d4 50%, #0096c7 100%);
       color: #051118;
       border-color: rgba(204, 255, 248, 0.75);
@@ -206,7 +217,14 @@
         0 10px 22px rgba(0, 245, 212, 0.24);
     }
 
-    .btn-neon:active:not(:disabled), .link-neon:active {
+    .btn-neon:hover:not(:disabled) {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        0 4px 0 #005f73,
+        0 14px 28px rgba(0, 245, 212, 0.38);
+    }
+
+    .btn-neon:active:not(:disabled) {
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.35),
         0 1px 0 #005f73,
@@ -221,6 +239,13 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.52),
         0 4px 0 #881337,
         0 10px 22px rgba(255, 77, 141, 0.28);
+    }
+
+    .btn-pink:hover:not(:disabled) {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        0 4px 0 #881337,
+        0 14px 28px rgba(255, 77, 141, 0.42);
     }
 
     .btn-pink:active:not(:disabled) {
@@ -330,7 +355,7 @@
       white-space: normal;
     }
 
-    .game-card:hover {
+    .game-card:hover:not(:disabled) {
       border-color: rgba(0, 245, 212, 0.65);
     }
 
@@ -887,24 +912,21 @@
           <div class="bet-row">
             <input type="text" id="ref-link-input" class="bet-input" readonly style="font-size:12px;color:#e2e8f0;" />
             <button type="button" class="btn btn-neon" id="btn-copy-ref">Копировать</button>
-          </div>
-          <div class="bet-row">
-            <button type="button" class="btn btn-gold" id="btn-add-test-ref" style="flex:1;">+1 реферал (тест)</button>
-            <button type="button" class="btn" id="btn-reset-test-ref">Сброс</button>
+            <button type="button" class="btn" id="btn-reset-ref">Сброс</button>
           </div>
           <div class="muted" id="ref-invited-list">Приглашённые игроки: пока 0</div>
         </div>
 
         <div class="gate-box">
           <div style="font-weight:800;font-size:13px;color:var(--gold);">Подтверждение регистрации</div>
-          <div class="muted">Для операции перейдите по ссылке регистрации и нажмите «Я зарегистрировался».</div>
+          <div class="muted">Для операции перейдите по ссылке регистрации и нажмите «Подтвердить рег.».</div>
           <div class="bet-row">
             <a
               id="wallet-register-link"
               href="https://webka.click/l/12_2fbdc1"
               target="_blank"
               rel="noopener noreferrer"
-              class="link-btn link-gold"
+              class="btn btn-gold"
               style="flex:1;"
             >
               Регистрация
@@ -919,7 +941,7 @@
       </div>
     </section>
 
-    <!-- Админ-панель -->
+    <!-- Админ-панель (строго для @apexcasinoq) -->
     <section class="glass screen" id="screen-admin">
       <div class="screen-head">
         <div>
@@ -975,10 +997,11 @@
       } catch (_) {}
 
       const tgUsername = tgUser && tgUser.username ? String(tgUser.username).replace(/^@/, '').toLowerCase() : '';
-      const tgUserId = tgUser && tgUser.id ? String(tgUser.id) : 'preview_apex';
+      const tgUserId = tgUser && tgUser.id ? String(tgUser.id) : 'player';
       const isAdmin = tgUsername === ADMIN_USERNAME;
       const REF_LINK = `https://t.me/apexcasino_bot?start=ref_${tgUserId}`;
 
+      // Встроенные 4K SVG-иконки (корона, слот, огонь)
       function createSvgIcon(name, size = 28) {
         const ns = 'http://www.w3.org/2000/svg';
         const svg = document.createElementNS(ns, 'svg');
@@ -1065,6 +1088,21 @@
         unlockedWithdrawals: 0
       }, readJson(STATE_KEY, {}));
 
+      // Синхронизация реферала из startapp / start параметра Telegram (если передан)
+      try {
+        const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param)
+          || new URLSearchParams(window.location.search).get('startapp')
+          || '';
+        if (startParam.startsWith('ref_')) {
+          const refCode = startParam.slice(4).trim();
+          state.invitedPlayers = Array.isArray(state.invitedPlayers) ? state.invitedPlayers : [];
+          if (refCode && refCode !== tgUserId && !state.invitedPlayers.includes(refCode)) {
+            state.invitedPlayers.push(refCode);
+            state.referralsCount = Math.max(Number(state.referralsCount || 0), state.invitedPlayers.length);
+          }
+        }
+      } catch (_) {}
+
       state.visits = Number(state.visits || 0) + 1;
       writeJson(STATE_KEY, state);
 
@@ -1082,18 +1120,49 @@
         updateHeaderUI();
       }
 
+      // Реалистичные звуковые эффекты Web Audio API
       const SFX = (() => {
         let ctx = null;
+        let noiseBuffer = null;
+
         function ensureCtx() {
           if (!state.sound) return null;
           try {
             ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
             if (ctx.state === 'suspended') ctx.resume();
+            if (!noiseBuffer) {
+              const len = Math.floor(ctx.sampleRate * 1.0);
+              noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+              const data = noiseBuffer.getChannelData(0);
+              for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+            }
             return ctx;
           } catch (_) {
             return null;
           }
         }
+
+        function noise({ duration = 0.05, filterType = 'bandpass', freq = 1800, q = 3, gain = 0.05, endFreq = null, delay = 0 }) {
+          const ac = ensureCtx();
+          if (!ac || !noiseBuffer) return;
+          const now = ac.currentTime + delay;
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuffer;
+          const filter = ac.createBiquadFilter();
+          filter.type = filterType;
+          filter.frequency.setValueAtTime(freq, now);
+          if (endFreq) filter.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+          filter.Q.value = q;
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(gain, now + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          src.connect(filter);
+          filter.connect(g);
+          g.connect(ac.destination);
+          src.start(now, Math.random() * 0.35, duration + 0.02);
+        }
+
         function tone(freq, endFreq, dur, type = 'triangle', gain = 0.05, delay = 0) {
           const ac = ensureCtx();
           if (!ac) return;
@@ -1111,17 +1180,48 @@
           osc.start(now);
           osc.stop(now + dur + 0.02);
         }
+
         return {
-          click: () => tone(520, 270, 0.04, 'triangle', 0.04),
-          chip: () => { tone(2600, 2400, 0.05, 'sine', 0.045); tone(3900, 3600, 0.04, 'sine', 0.025, 0.01); },
-          slotTick: () => tone(310, 170, 0.03, 'square', 0.02),
-          win: () => [523, 659, 784, 1046].forEach((n, i) => tone(n, null, 0.28, 'triangle', 0.05, i * 0.05)),
-          lose: () => tone(220, 95, 0.25, 'triangle', 0.055),
-          boom: () => { tone(140, 35, 0.35, 'sawtooth', 0.09); tone(80, 30, 0.32, 'sine', 0.1); },
-          cashout: () => { tone(880, null, 0.2, 'sine', 0.055); tone(1318, null, 0.28, 'sine', 0.05, 0.06); },
+          click: () => {
+            noise({ duration: 0.025, freq: 2400, gain: 0.04 });
+            tone(520, 270, 0.04, 'triangle', 0.035);
+          },
+          chip: () => {
+            noise({ duration: 0.04, freq: 4200, q: 5, gain: 0.055 });
+            tone(2600, 2400, 0.05, 'sine', 0.045);
+            tone(3900, 3600, 0.04, 'sine', 0.025, 0.01);
+          },
+          slotTick: () => {
+            noise({ duration: 0.025, freq: 1400, gain: 0.035 });
+            tone(310, 170, 0.03, 'square', 0.02);
+          },
+          win: () => {
+            [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, null, 0.28, 'triangle', 0.05, i * 0.055));
+            noise({ duration: 0.12, filterType: 'highpass', freq: 5200, gain: 0.02, delay: 0.06 });
+          },
+          lose: () => {
+            tone(220, 95, 0.25, 'triangle', 0.055);
+            noise({ duration: 0.14, filterType: 'lowpass', freq: 420, gain: 0.04 });
+          },
+          boom: () => {
+            noise({ duration: 0.36, filterType: 'lowpass', freq: 900, endFreq: 90, gain: 0.12 });
+            tone(140, 35, 0.35, 'sawtooth', 0.09);
+            tone(80, 30, 0.32, 'sine', 0.1);
+          },
+          cashout: () => {
+            tone(880, null, 0.2, 'sine', 0.055);
+            tone(1318.5, null, 0.28, 'sine', 0.05, 0.06);
+            noise({ duration: 0.08, freq: 6000, gain: 0.025, delay: 0.05 });
+          },
           peg: (r = 0) => tone(740 + Math.min(r, 14) * 28, 520, 0.045, 'sine', 0.03),
-          coinFlip: () => tone(3100, 2600, 0.2, 'sine', 0.035),
-          diceRoll: () => tone(230, 120, 0.04, 'triangle', 0.04),
+          coinFlip: () => {
+            noise({ duration: 0.08, freq: 6500, gain: 0.035 });
+            tone(3100, 2600, 0.2, 'sine', 0.035);
+          },
+          diceRoll: () => {
+            noise({ duration: 0.035, freq: 980, gain: 0.045 });
+            tone(230, 120, 0.04, 'triangle', 0.04);
+          },
           gem: (s = 1) => tone(660 + Math.min(s, 10) * 45, null, 0.16, 'sine', 0.045)
         };
       })();
@@ -1138,7 +1238,7 @@
       function updateHeaderUI() {
         document.getElementById('balance-display').textContent = `${Math.floor(state.balance)} ₽`;
         document.getElementById('btn-sound').textContent = state.sound ? '🔊' : '🔇';
-        document.getElementById('user-label').textContent = tgUsername ? `@${tgUsername}` : 'Preview • Игрок';
+        document.getElementById('user-label').textContent = tgUsername ? `@${tgUsername}` : 'Игрок';
         document.getElementById('nav-admin').style.display = isAdmin ? '' : 'none';
       }
 
@@ -1223,7 +1323,7 @@
         if (state.sound) SFX.click();
       });
 
-      // 1. SLOTS
+      // 1. SLOTS (3x3)
       function initSlots() {
         const mount = document.getElementById('mount-slots');
         const symbols = ['🍒', '🍋', '💎', '7️⃣', '🔔', '👑'];
@@ -1278,7 +1378,7 @@
         });
       }
 
-      // 2. CRASH
+      // 2. CRASH (LIVE CANVAS)
       function initCrash() {
         const mount = document.getElementById('mount-crash');
         mount.innerHTML = `
@@ -1365,7 +1465,7 @@
         });
       }
 
-      // 3. MINES
+      // 3. MINES (5x5)
       function initMines() {
         const mount = document.getElementById('mount-mines');
         mount.innerHTML = `
@@ -1449,7 +1549,7 @@
         });
       }
 
-      // 4. ROULETTE
+      // 4. ROULETTE (EU 37)
       function initRoulette() {
         const mount = document.getElementById('mount-roulette');
         const wheelOrder = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
@@ -1548,7 +1648,7 @@
         });
       }
 
-      // 5. PLINKO
+      // 5. PLINKO (PHYSICS CANVAS)
       function initPlinko() {
         const mount = document.getElementById('mount-plinko');
         mount.innerHTML = `
@@ -1658,7 +1758,7 @@
         });
       }
 
-      // 6. COINFLIP & DICE
+      // 6. COINFLIP & DICE (3D)
       function initCoinflip() {
         const mount = document.getElementById('mount-coinflip');
         mount.innerHTML = `
@@ -1754,7 +1854,7 @@
               <div class="muted">${ch.handle}</div>
             </div>
             <div class="bet-row">
-              <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="link-btn link-neon" style="padding:8px 11px;font-size:12px;">Открыть</a>
+              <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="btn btn-neon" style="padding:8px 11px;font-size:12px;">Открыть</a>
               <button type="button" class="btn btn-gold bonus-claim" data-id="${ch.id}" ${done ? 'disabled' : ''}>${done ? 'Получено' : 'Проверить'}</button>
             </div>
           `;
@@ -1894,24 +1994,7 @@
         SFX.click();
       });
 
-      document.getElementById('btn-add-test-ref').addEventListener('click', () => {
-        const wasLocked = (state.referralsCount || 0) < REF_REQUIRED;
-        state.referralsCount = (state.referralsCount || 0) + 1;
-        state.invitedPlayers = Array.isArray(state.invitedPlayers) ? state.invitedPlayers : [];
-        state.invitedPlayers.push(`Игрок #${state.referralsCount}`);
-        if (wasLocked && state.referralsCount >= REF_REQUIRED) {
-          state.unlockedWithdrawals = (state.unlockedWithdrawals || 0) + 1;
-          SFX.win();
-          showToast('5/5 рефералов — вывод разблокирован!');
-        } else {
-          SFX.chip();
-          showToast(`Добавлен реферал (${state.referralsCount}/${REF_REQUIRED})`);
-        }
-        saveState();
-        updateReferralUI();
-      });
-
-      document.getElementById('btn-reset-test-ref').addEventListener('click', () => {
+      document.getElementById('btn-reset-ref').addEventListener('click', () => {
         state.referralsCount = 0;
         state.invitedPlayers = [];
         saveState();
@@ -1955,11 +2038,11 @@
         if (state.balance < amount) { statusEl.textContent = 'Недостаточно средств для вывода'; return; }
 
         state.balance -= amount; state.totalWithdrawn += amount; saveState(); SFX.cashout();
-        statusEl.textContent = 'Заявка на вывод принята (preview)';
+        statusEl.textContent = 'Заявка на вывод принята';
         resetWalletGate();
       });
 
-      // АДМИН
+      // АДМИН (@apexcasinoq)
       function renderAdmin() {
         if (!isAdmin) { openScreen('lobby'); return; }
         const promos = getPromos();
